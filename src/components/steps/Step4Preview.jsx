@@ -1,4 +1,5 @@
 import { useFormContext } from "react-hook-form";
+import { useState } from "react";
 
 export default function Step4Preview({ onBack, submitting }) {
     const { getValues } = useFormContext();
@@ -6,6 +7,8 @@ export default function Step4Preview({ onBack, submitting }) {
 
     const members = values.members || [];
     const total = (members.length || 4) * 200;
+
+    const [agreed, setAgreed] = useState(false);
 
     return (
         <div className="bg-white rounded-2xl p-10 shadow-sm border border-neutral-100 mb-8 selection:bg-[#0B6EA8] selection:text-white">
@@ -18,8 +21,6 @@ export default function Step4Preview({ onBack, submitting }) {
 
                 {/* TEAM + LEADER */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-                    {/* TEAM INFO */}
                     <div className="border-b pb-6">
                         <h3 className="text-sm text-neutral-500 uppercase tracking-wide mb-2">
                             Team Information
@@ -28,7 +29,6 @@ export default function Step4Preview({ onBack, submitting }) {
                         <p className="text-sm text-neutral-500 mt-1">{values.college || "-"}</p>
                     </div>
 
-                    {/* TEAM LEADER */}
                     <div className="border-b pb-6">
                         <h3 className="text-sm text-neutral-500 uppercase tracking-wide mb-2">
                             Team Leader
@@ -38,7 +38,6 @@ export default function Step4Preview({ onBack, submitting }) {
                             {values.leaderEmail} • {values.leaderPhone}
                         </p>
                     </div>
-
                 </div>
 
                 {/* MEMBERS */}
@@ -57,7 +56,7 @@ export default function Step4Preview({ onBack, submitting }) {
                     </div>
                 </div>
 
-                {/* PROJECT DETAILS */}
+                {/* PROJECT */}
                 <div className="border-b pb-8">
                     <h3 className="text-sm text-neutral-500 uppercase tracking-wide mb-4">
                         Project Details
@@ -105,12 +104,44 @@ export default function Step4Preview({ onBack, submitting }) {
                     )}
                 </div>
 
+                {/* CONFIRMATION CHECKBOX */}
+                <div className="mt-6 flex items-start md:items-center gap-2">
+                    <input
+                        type="checkbox"
+                        id="confirm"
+                        checked={agreed}
+                        onChange={(e) => setAgreed(e.target.checked)}
+                        className="
+                            mt-0.5 w-5 h-5 cursor-pointer
+                            appearance-none 
+                            border border-neutral-400 rounded 
+                            checked:bg-[#0B6EA8] 
+                            checked:border-[#0B6EA8]
+                            checked:ring-2 checked:ring-[#0B6EA8]/40
+                            relative
+
+                            /* SHOW TICK */
+                            checked:before:content-['✓']
+                            checked:before:absolute
+                            checked:before:text-white
+                            checked:before:text-[14px]
+                            checked:before:font-bold
+                            checked:before:left-1/2
+                            checked:before:top-1/2
+                            checked:before:-translate-x-1/2
+                            checked:before:-translate-y-1/2
+                        "
+                    />
+
+                    <label htmlFor="confirm" className="text-sm text-neutral-700 leading-tight cursor-pointer">
+                        I confirm that all the provided details are correct and final.
+                    </label>
+                </div>
             </div>
 
-            {/* ACTION BUTTONS */}
+            {/* BUTTONS */}
             <div className="mt-12 flex justify-end gap-4">
 
-                {/* BACK */}
                 <button
                     type="button"
                     onClick={onBack}
@@ -119,11 +150,10 @@ export default function Step4Preview({ onBack, submitting }) {
                     Back
                 </button>
 
-                {/* SUBMIT (Triggers Parent Form Submit) */}
                 <button
                     type="submit"
-                    disabled={submitting}
-                    className="px-6 py-2 rounded-full bg-[#0B6EA8] text-white font-semibold shadow-md hover:shadow-lg disabled:opacity-60 transition cursor-pointer"
+                    disabled={submitting || !agreed}
+                    className="px-6 py-2 rounded-full bg-[#0B6EA8] text-white font-semibold shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
                 >
                     {submitting ? "Submitting..." : "Confirm & Submit"}
                 </button>

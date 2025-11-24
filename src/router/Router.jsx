@@ -4,6 +4,7 @@ import Layout from "../pages/Layout";
 import HomePage from "../pages/HomePage";
 import RegistrationPage from "../pages/RegistrationPage";
 import SuccessPage from "../pages/SuccessPage";
+import ProblemStatementPage from "../pages/ProblemStatementPage";
 import NotFoundPage from "../pages/NotFound";
 
 const Router = createBrowserRouter([
@@ -18,6 +19,10 @@ const Router = createBrowserRouter([
             {
                 path: "register",
                 Component: RegistrationPage,
+            },
+            {
+                path: "ps",
+                Component: ProblemStatementPage,
             },
         ]
     },

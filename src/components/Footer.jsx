@@ -62,7 +62,7 @@ export default function HackathonFooter() {
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="md:hidden mb-6 flex items-start bg-white/20 backdrop-blur-lg px-4 py-2 w-fit rounded-lg"
+                        className="absolute top-6 right-6 md:hidden mb-6 flex items-start bg-white/20 backdrop-blur-lg px-4 py-2 w-fit rounded-lg"
                     >
                         <img src={logo} alt="Sangam University" className="w-24 opacity-90" />
                     </motion.div>

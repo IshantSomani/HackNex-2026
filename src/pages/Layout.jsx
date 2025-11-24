@@ -3,8 +3,7 @@ import HackathonFooter from "../components/Footer";
 
 function Layout() {
     return (
-        <main className="bg-[#F5F3EE] text-[#111] selection:bg-[#0B6EA8] selection:text-white overflow-x-hidden">
-            {/* Header */}
+        <main className="bg-[#F5F3EE] text-[#111] selection:bg-[#0B6EA8] selection:text-white overflow-x-hidden min-h-screen">
             <header className="w-full border-b border-neutral-300/60 bg-[#F5F3EE]/80 backdrop-blur-sm sticky top-0 z-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col items-center justify-between gap-4">
                     <h1 className="text-4xl sm:text-5xl md:text-8xl font-extrabold tracking-tight text-black">
